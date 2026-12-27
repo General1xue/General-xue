@@ -8,6 +8,8 @@ try {
     var t = String(v.type || v.kind || v.contentType || v.componentType || v.itemType || '').toLowerCase();
     if (t === 'ad' || t === 'advertisement' || t.indexOf('advert') >= 0 || t.indexOf('sponsored') >= 0) return true;
     if (v.adUnit || v.adSlot || v.advertisement) return true;
+    var nm = String(v.name || '').toLowerCase();
+    if (nm.indexOf('ad_') === 0 || nm === 'adplacement' || nm === 'adzone') return true;
     return false;
   }
   function walk(v) {
