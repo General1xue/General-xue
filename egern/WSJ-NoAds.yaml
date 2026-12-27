@@ -31,7 +31,7 @@ scriptings:
   - http_response:
       name: "WSJ去广告占位"
       match: "^https://[^/]*(wsj\\.com|dowjones\\.com|dowjones\\.io)/"
-      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/wsj-noads-v5.js"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/wsj-noads-v6.js"
       body_required: true
       update_interval: 3600
       max_size: 8388608
