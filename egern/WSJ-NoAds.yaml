@@ -21,9 +21,10 @@ rules:
       policy: REJECT
 
   - domain_suffix:
-      match: "tags.newscgp.com
-  - domain_suffix: app-ads-services.com
-    policy: REJECT"
+      match: "tags.newscgp.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "app-ads-services.com"
       policy: REJECT
   - url_regex:
       match: "^https://[^/]+\\.execute-api\\.[^/]+/prod/placements"
