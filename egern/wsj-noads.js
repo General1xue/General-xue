@@ -1,6 +1,10 @@
 // WSJ 去广告占位: strip ad items from WSJ/Dow Jones JSON responses
 var body = $response.body;
-try {
+if (body.indexOf('<html') >= 0 || body.indexOf('<!DOCTYPE') >= 0) {
+  var css = '<style>.uds-ad-stack,[data-testid="ad-block"],[data-testid="ad-container-label"],.body-ad-label{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}</style>';
+  body = body.replace('</head>', css + '</head>');
+  $done({ body: body });
+} else try {
   var obj = JSON.parse(body);
   var changed = false;
   function isAdItem(v) {
