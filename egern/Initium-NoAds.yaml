@@ -1,0 +1,23 @@
+name: "端传媒去弹窗横幅"
+description: "去掉端传媒 App 内中间注册弹窗、下方推广底栏和首页会员推广横幅。需要开启 MITM 并信任证书。"
+author: "龍吟"
+icon: "shield.fill"
+
+rules:
+  - url_regex:
+      match: "^https://cdn\\.jsdelivr\\.net/ghost/portal"
+      policy: REJECT
+
+scriptings:
+  - http_response:
+      name: "端传媒去弹窗横幅"
+      match: "^https://theinitium\\.com/"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/initium-noads.js"
+      body_required: true
+      max_size: 4194304
+      timeout: 10
+
+mitm:
+  hostnames:
+    - "theinitium.com"
+    - "cdn.jsdelivr.net"
