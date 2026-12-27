@@ -20,6 +20,13 @@ rules:
       match: "adnxs.com"
       policy: REJECT
 
+  - domain_suffix:
+      match: "tags.newscgp.com"
+      policy: REJECT
+  - url_regex:
+      match: "^https://[^/]+\\.execute-api\\.[^/]+/prod/placements"
+      policy: REJECT
+
 scriptings:
   - http_response:
       name: "WSJ去广告占位"
@@ -34,3 +41,4 @@ mitm:
     - "*.wsj.com"
     - "*.dowjones.com"
     - "*.dowjones.io"
+    - "*.execute-api.us-east-1.amazonaws.com"
