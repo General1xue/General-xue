@@ -1,0 +1,36 @@
+name: "WSJ去广告"
+description: "去掉 WSJ App 首页和文章里的广告占位框，拦截广告域名。需要开启 MITM 并信任证书。"
+author: "龍吟"
+icon: "shield.fill"
+
+rules:
+  - domain_suffix:
+      match: "googlesyndication.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "doubleclick.net"
+      policy: REJECT
+  - domain_suffix:
+      match: "amazon-adsystem.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "adsrvr.org"
+      policy: REJECT
+  - domain_suffix:
+      match: "adnxs.com"
+      policy: REJECT
+
+scriptings:
+  - http_response:
+      name: "WSJ去广告占位"
+      match: "^https://[^/]*(wsj\\.com|dowjones\\.com|dowjones\\.io)/"
+      script_url: "https://cdn.jsdelivr.net/gh/General1xue/General-xue@main/egern/wsj-noads.js"
+      body_required: true
+      max_size: 8388608
+      timeout: 10
+
+mitm:
+  hostnames:
+    - "*.wsj.com"
+    - "*.dowjones.com"
+    - "*.dowjones.io"

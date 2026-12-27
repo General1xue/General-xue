@@ -1,0 +1,36 @@
+// WSJ 去广告占位: strip ad items from WSJ/Dow Jones JSON responses
+var body = $response.body;
+try {
+  var obj = JSON.parse(body);
+  var changed = false;
+  function isAdItem(v) {
+    if (!v || typeof v !== 'object') return false;
+    var t = String(v.type || v.kind || v.contentType || v.componentType || v.itemType || '').toLowerCase();
+    if (t === 'ad' || t === 'advertisement' || t.indexOf('advert') >= 0 || t.indexOf('sponsored') >= 0) return true;
+    if (v.adUnit || v.adSlot || v.advertisement) return true;
+    return false;
+  }
+  function walk(v) {
+    if (Array.isArray(v)) {
+      var out = [];
+      for (var i = 0; i < v.length; i++) {
+        if (isAdItem(v[i])) { changed = true; continue; }
+        out.push(walk(v[i]));
+      }
+      return out;
+    }
+    if (v && typeof v === 'object') {
+      var o = {};
+      for (var k in v) {
+        var lk = k.toLowerCase();
+        if (lk === 'ad' || lk === 'ads' || lk === 'advertisement' || lk === 'adunit' || lk === 'adslot' || lk === 'adconfig') { changed = true; continue; }
+        o[k] = walk(v[k]);
+      }
+      return o;
+    }
+    return v;
+  }
+  var cleaned = walk(obj);
+  if (changed) body = JSON.stringify(cleaned);
+} catch (e) {}
+$done({ body: body });
