@@ -1,0 +1,24 @@
+name: "GitHub 429 Fix"
+
+description: "修复GitHub部分资源429访问异常。需要开启 MITM 并信任证书。"
+
+author: "龍吟"
+
+icon: "shield.fill"
+
+header_rewrites:
+  - replace:
+      match: "^https://github\\.com/"
+      name: "Accept-Language"
+      value: "en-US,en;q=0.9"
+      type: request
+  - replace:
+      match: "^https://[^/]+\\.githubusercontent\\.com/"
+      name: "Accept-Language"
+      value: "en-US,en;q=0.9"
+      type: request
+
+mitm:
+  hostnames:
+    - "github.com"
+    - "*.githubusercontent.com"
