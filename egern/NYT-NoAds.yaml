@@ -3,6 +3,23 @@ description: "去掉纽约时报中文网文章和列表里的广告位（big_ad
 author: "龍吟"
 icon: "shield.fill"
 
+rules:
+  - domain_suffix:
+      match: "googlesyndication.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "doubleclick.net"
+      policy: REJECT
+  - domain_suffix:
+      match: "amazon-adsystem.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "adsrvr.org"
+      policy: REJECT
+  - domain_suffix:
+      match: "adnxs.com"
+      policy: REJECT
+
 scriptings:
   - http_response:
       name: "NYT去广告占位"
