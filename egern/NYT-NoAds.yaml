@@ -1,5 +1,5 @@
 name: "纽约时报去广告"
-description: "去掉纽约时报中文网文章和列表里的广告位（big_ad、top_banner_ad）。需要开启 MITM 并信任证书。"
+description: "v2：中文网 big_ad/top_banner_ad + Athletic ad-wrapper，拦截 media.net 等广告域名。需要开启 MITM 并信任证书。"
 author: "龍吟"
 icon: "shield.fill"
 
