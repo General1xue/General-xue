@@ -1,0 +1,20 @@
+name: "纽约时报去广告"
+description: "去掉纽约时报中文网文章和列表里的广告位（big_ad、top_banner_ad）。需要开启 MITM 并信任证书。"
+author: "龍吟"
+icon: "shield.fill"
+
+scriptings:
+  - http_response:
+      name: "NYT去广告占位"
+      match: "^https://[^/]*nytimes\\.com/"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/nyt-noads.js"
+      body_required: true
+      update_interval: 3600
+      max_size: 8388608
+      timeout: 10
+
+mitm:
+  hostnames:
+    - "*.nytimes.com"
+    - "cn.nytimes.com"
+    - "m.cn.nytimes.com"
