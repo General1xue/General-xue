@@ -19,12 +19,15 @@ rules:
   - domain_suffix:
       match: "adnxs.com"
       policy: REJECT
+  - domain_suffix:
+      match: "media.net"
+      policy: REJECT
 
 scriptings:
   - http_response:
       name: "NYT去广告占位"
       match: "^https://[^/]*nytimes\\.com/"
-      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/nyt-noads.js"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/nyt-noads-v2.js"
       body_required: true
       update_interval: 3600
       max_size: 8388608
