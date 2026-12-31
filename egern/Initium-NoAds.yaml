@@ -1,5 +1,5 @@
 name: "端传媒去弹窗横幅"
-description: "v2：去掉注册弹窗、推广底栏、会员横幅、年度回顾横幅/卡片、倒数日志弹窗和年度调研底栏，拦截 Outpost CTA。需要开启 MITM 并信任证书。"
+description: "v3：去掉注册弹窗、推广底栏、会员横幅、年度回顾横幅/卡片、倒数日志弹窗和年度调研底栏，拦截 Outpost CTA。需要开启 MITM 并信任证书。"
 author: "龍吟"
 icon: "shield.fill"
 
@@ -15,7 +15,7 @@ scriptings:
   - http_response:
       name: "端传媒去弹窗横幅"
       match: "^https://theinitium\\.com/"
-      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/initium-noads-v2.js"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/initium-noads-v3.js"
       body_required: true
       update_interval: 3600
       max_size: 4194304
