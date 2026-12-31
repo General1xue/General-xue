@@ -1,0 +1,18 @@
+name: "翼支付去广告"
+description: "v1：拦截翼支付开屏/联盟广告接口 unionOpenAds，返回空广告。需要开启 MITM 并信任证书。"
+author: "龍吟"
+icon: "shield.fill"
+
+scriptings:
+  - http_response:
+      name: "翼支付去开屏广告"
+      match: "^https://mapi-app\\.bestpay\\.com\\.cn/gapi/appClient/noEnc/unionOpenAds"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/bestpay-noads.js"
+      body_required: true
+      update_interval: 3600
+      max_size: 1048576
+      timeout: 10
+
+mitm:
+  hostnames:
+    - "mapi-app.bestpay.com.cn"
