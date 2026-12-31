@@ -1,5 +1,5 @@
 name: "端传媒去弹窗横幅"
-description: "去掉端传媒 App 内中间注册弹窗、下方推广底栏和首页会员推广横幅。需要开启 MITM 并信任证书。"
+description: "v2：去掉注册弹窗、推广底栏、会员横幅、年度回顾横幅/卡片、倒数日志弹窗和年度调研底栏，拦截 Outpost CTA。需要开启 MITM 并信任证书。"
 author: "龍吟"
 icon: "shield.fill"
 
@@ -7,13 +7,17 @@ rules:
   - url_regex:
       match: "^https://cdn\\.jsdelivr\\.net/ghost/portal"
       policy: REJECT
+  - domain_suffix:
+      match: "cta.outpost.pub"
+      policy: REJECT
 
 scriptings:
   - http_response:
       name: "端传媒去弹窗横幅"
       match: "^https://theinitium\\.com/"
-      script_url: "https://cdn.jsdelivr.net/gh/General1xue/General-xue@main/egern/initium-noads.js"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/initium-noads-v2.js"
       body_required: true
+      update_interval: 3600
       max_size: 4194304
       timeout: 10
 
