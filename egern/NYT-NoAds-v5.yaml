@@ -1,0 +1,40 @@
+name: "纽约时报去广告"
+description: "v5：中文网 big_ad/top_banner_ad + Athletic ad-wrapper，拦截 media.net 等广告域名。需要开启 MITM 并信任证书。"
+author: "龍吟"
+icon: "shield.fill"
+
+rules:
+  - domain_suffix:
+      match: "googlesyndication.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "doubleclick.net"
+      policy: REJECT
+  - domain_suffix:
+      match: "amazon-adsystem.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "adsrvr.org"
+      policy: REJECT
+  - domain_suffix:
+      match: "adnxs.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "media.net"
+      policy: REJECT
+
+scriptings:
+  - http_response:
+      name: "NYT去广告占位"
+      match: "^https://[^/]*nytimes\\.com/"
+      script_url: "https://raw.githubusercontent.com/General1xue/General-xue/main/egern/nyt-noads-v5.js"
+      body_required: true
+      update_interval: 3600
+      max_size: 8388608
+      timeout: 10
+
+mitm:
+  hostnames:
+    - "*.nytimes.com"
+    - "cn.nytimes.com"
+    - "m.cn.nytimes.com"
